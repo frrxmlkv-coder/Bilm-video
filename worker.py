@@ -17,6 +17,13 @@ def call(body):
     tok = json.loads(http(url, headers={"Authorization": "bearer " + os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]}))["value"]
     return json.loads(http(API, json.dumps(body).encode(), {"Content-Type": "application/json", "Authorization": "Bearer " + tok}))
 
+def check_host(host):
+    """Tayyor videoda boshlovchi to'g'rimi: kiyim rangiga qaraymiz (ustoz qizil, robot yashil-ko'k)"""
+    px = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", "3", "-i", "out.mp4", "-frames:v", "1", "-vf", "crop=8:8:592:1451,scale=1:1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], check=True, capture_output=True).stdout
+    seen = "teacher" if px[0] > px[2] else "robot"
+    print("Boshlovchi:", seen, tuple(px))
+    if seen != host: raise RuntimeError(f"boshlovchi noto'g'ri: {seen}, kerak: {host}")
+
 def main():
     if sys.argv[1] == "next":
         r = call({"action": "next"})
@@ -30,6 +37,7 @@ def main():
         json.dump(r["spec"], open("spec.json", "w"))
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", "in.wav", "-ac", "1", "-ar", "24000", "-c:a", "pcm_s16le", "v.wav"], check=True)
         subprocess.run([sys.executable, "render.py", "spec.json", "out.mp4", "--wav", "v.wav"], check=True)
+        check_host(r["spec"].get("host"))
         http(r["upload"], open("out.mp4", "rb").read(), {"Content-Type": "video/mp4", "x-upsert": "true"}, "PUT")
         call({"action": "done", "id": jid}); print("Tayyor:", jid)
     except Exception as e:

@@ -406,6 +406,7 @@ def captions(c, s, t, T):
         a = b
 
 HOST = robot
+def host_of(spec): return teacher if spec.get("host") == "teacher" else robot
 def draw(c, i, scenes, t, times, talk):
     s, T = scenes[i], times[i]
     c.set_line_cap(1); c.set_line_join(1)
@@ -454,7 +455,9 @@ def frames(times):
 def talk_at(env, f): return float(env[min(f, len(env)-1)]) if env is not None else abs(math.sin(f/FPS*11))*(.4+.6*abs(math.sin(f/FPS*2.7)))
 
 def scene(a):
+    global HOST
     i, spec, times, env, out = a; b = frames(times); tmp = out+".part.mp4"
+    HOST = host_of(spec)  # yangi jarayon global qiymatni meros olmasligi mumkin (Python 3.14+)
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr0", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-threads", "1", tmp], stdin=subprocess.PIPE)
     sf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
     for f in range(b[i], b[i+1]):
@@ -465,7 +468,7 @@ def scene(a):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("spec"); ap.add_argument("out"); ap.add_argument("--wav"); ap.add_argument("--still"); o = ap.parse_args()
-    global HOST; spec = json.load(open(o.spec)); HOST = teacher if spec.get("host") == "teacher" else robot; times, env, D = timing(spec, o.wav); b = frames(times)
+    global HOST; spec = json.load(open(o.spec)); HOST = host_of(spec); times, env, D = timing(spec, o.wav); b = frames(times)
     for s in spec["scenes"]:
         if s["template"] not in TEMPLATES or any(n not in ICONS for n in s.get("icons", [])): sys.exit("Noma'lum shablon yoki rasm: "+json.dumps(s, ensure_ascii=False))
     if o.still:
