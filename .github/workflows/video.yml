@@ -1,0 +1,26 @@
+name: Video yig'ish
+on:
+  schedule:
+    - cron: "3-59/10 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: video
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - id: next
+        run: python3 worker.py next
+      - if: steps.next.outputs.found == 'true'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 fontconfig > /dev/null
+          python3 -m venv .venv && .venv/bin/pip install -q cairocffi numpy
+          mkdir -p ~/.fonts && cp fonts/*.ttf ~/.fonts/ && fc-cache -f
+          .venv/bin/python worker.py build

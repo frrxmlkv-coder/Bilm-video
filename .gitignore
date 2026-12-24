@@ -1,0 +1,6 @@
+job.json
+*.wav
+*.mp4
+spec.json
+.venv/
+__pycache__/

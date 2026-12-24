@@ -1,0 +1,61 @@
+{
+ "title": "Elektr nima?",
+ "seconds": 47,
+ "scenes": [
+  {
+   "narration": "Salom bolajonlar! Hech o'ylab ko'rganmisiz, chiroqni yoqsak uyni darhol yorug' qiladigan sehrli kuch o'zi nima?",
+   "template": "hero",
+   "icons": [
+    "bulb"
+   ],
+   "label": "Bu qanday kuch?",
+   "cue": "yorug'"
+  },
+  {
+   "narration": "Aslida bu sehr emas, bu — elektr toki! Tasavvur qiling, simlar bu — suv oqadigan naychalar, tok esa o'sha naychadan oqayotgan suv.",
+   "template": "compare_flow",
+   "labels": [
+    "suv",
+    "tok"
+   ],
+   "label": "Elektr toki",
+   "cue": "suv oqadigan"
+  },
+  {
+   "narration": "Tok juda tez harakat qiladi va u televizorni, telefonni hamda muzlatgichni ishga tushiradi.",
+   "template": "power",
+   "icons": [
+    "tv",
+    "phone",
+    "fridge"
+   ],
+   "label": "Tok ishga tushiradi",
+   "cues": [
+    "televizorni",
+    "telefonni",
+    "muzlatgichni"
+   ]
+  },
+  {
+   "narration": "Lekin esda tuting: rozetka va ochiq simlar juda xavfli! Ularga aslo tegmang, bu kuch faqat yaxshilikka xizmat qilsin.",
+   "template": "danger",
+   "icons": [
+    "socket"
+   ],
+   "label": "Tegmang!",
+   "cue": "juda xavfli"
+  },
+  {
+   "narration": "Xo'sh, kichkintoy, sizning uyingizda elektr tokisiz ishlaydigan eng sevimli o'yinchoq qaysi?",
+   "template": "question",
+   "icons": [
+    "ball",
+    "teddy",
+    "kite"
+   ],
+   "label": "Sizniki qaysi?",
+   "cue": "elektr"
+  }
+ ],
+ "host": "teacher"
+}
