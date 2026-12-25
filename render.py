@@ -280,7 +280,7 @@ def hero(c, s, t, T, talk):
     tc = cue(s, s.get("cue"), T, .5); on = ease((t-tc)/.35)
     with At(c, 540, 800, pop((t-.1)/.6)*(1.55 + .12*math.sin(math.pi*clamp((t-tc)/.4)))):
         if s["icons"][0] != "bulb" and on: circ(c, 0, 0, 190); paint(c, (1, 1, 1, .5*on), None)
-        c.move_to(0, -170); c.line_to(0, -170); ICONS[s["icons"][0]](c, t, on)
+        c.new_path(); ICONS[s["icons"][0]](c, t, on)
     for i, (x, y) in enumerate(((205, 640), (885, 600), (930, 960))):
         with At(c, x, y + 16*math.sin(t*2+i*2), pop((t-.8-i*.25)/.5)*(1-on), .16*math.sin(t*1.7+i)): text(c, "?", 0, 55, 175, mix(YEL, RED, on))
     label(c, s, t, .4, mix(WHITE, INK, on))
